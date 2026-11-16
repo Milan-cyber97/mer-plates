@@ -1,0 +1,41 @@
+.buildozer/
+bin/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.apk
+*.aab
+*.zip
+backups/
+app_broken_backup.py
+app_before_v2.py
+.env
+.env.*
+*.keystore
+*.jks
+*.log
+
+# Old versions and backup files
+*_backup.py
+*_before_*.py
+*_before_*.py.bak
+*.before_update
+*.backup
+*.bak
+
+# Local database and generated dependencies
+*.db
+wheelhouse/
+pip-constraint.txt
+
+# Old design drafts
+*_design.txt
+dashboard_code.txt
+screens_to_redesign.txt
+
+# Local development files
+Main.py
+main.py
+home_screen.py
