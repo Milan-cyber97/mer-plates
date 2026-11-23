@@ -560,11 +560,9 @@ class AuthScreen(Screen):
                     lambda dt: self.finish_login(restaurants)
                 )
             except Exception as error:
-                error_text = str(error)
+                print("Restaurant loading failed:", error)
                 Clock.schedule_once(
-                    lambda dt: message(
-                        "Restaurant loading failed", error_text
-                    )
+                    lambda dt: self.finish_login([])
                 )
 
         Thread(target=work, daemon=True).start()

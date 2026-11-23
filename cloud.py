@@ -1,3 +1,4 @@
+
 import ssl
 import certifi
 import json
@@ -5,7 +6,6 @@ import urllib.request
 import urllib.error
 from urllib.parse import urlencode
 
-# MER PLATES - Supabase configuration
 SUPABASE_URL = "https://kcyecrrtkussstpaddyt.supabase.co"
 SUPABASE_KEY = "sb_publishable_4e9Lb59AC2-DimHtPkTZOQ_wRm_QqH-"
 
@@ -28,26 +28,25 @@ class MerPlatesCloud:
             "apikey": SUPABASE_KEY,
             "Content-Type": "application/json",
         }
-
         if authenticated:
             if not self.access_token:
                 raise CloudError("Please log in first.")
             headers["Authorization"] = "Bearer " + self.access_token
 
         body = json.dumps(data).encode("utf-8") if data is not None else None
-
         req = urllib.request.Request(
             SUPABASE_URL + path,
             data=body,
             headers=headers,
             method=method,
         )
-
         try:
-            with urllib.request.urlopen(req, timeout=20, context=ssl.create_default_context(cafile=certifi.where())) as response:
+            context = ssl.create_default_context(cafile=certifi.where())
+            with urllib.request.urlopen(
+                req, timeout=20, context=context
+            ) as response:
                 content = response.read().decode("utf-8")
                 return json.loads(content) if content else None
-
         except urllib.error.HTTPError as error:
             message = error.read().decode("utf-8")
             try:
@@ -62,10 +61,10 @@ class MerPlatesCloud:
             except ValueError:
                 pass
             raise CloudError(str(message)) from error
-
         except urllib.error.URLError as error:
-            raise CloudError("Internet connection failed: " + str(error.reason))
-
+            raise CloudError(
+                "Internet connection failed: " + str(error.reason)
+            ) from error
 
     def get_available_tables(
         self, restaurant_id, booking_date, booking_time, guests
@@ -112,7 +111,9 @@ class MerPlatesCloud:
         )
 
     def get_menu_items(self, restaurant_id):
-        if not isinstance(restaurant_id, int) or isinstance(restaurant_id, bool):
+        if not isinstance(restaurant_id, int) or isinstance(
+            restaurant_id, bool
+        ):
             raise CloudError("Invalid restaurant ID.")
 
         return self.request(
@@ -162,15 +163,67 @@ class MerPlatesCloud:
         if not self.user:
             raise CloudError("Please log in first.")
 
-        user_id = self.user["id"]
+        name = full_name.strip()
+        if not name:
+            raise CloudError("Please enter your full name.")
 
         return self.request(
             "POST",
             "/rest/v1/profiles?on_conflict=id",
             {
-                "id": user_id,
-                "full_name": full_name.strip(),
+                "id": self.user["id"],
+                "full_name": name,
             },
+            authenticated=True,
+        )
+
+    def update_full_name(self, full_name):
+        name = full_name.strip()
+
+        if not name:
+            raise CloudError("Please enter your full name.")
+
+        if not self.user:
+            raise CloudError("Please log in first.")
+
+        result = self.request(
+            "PUT",
+            "/auth/v1/user",
+            {"data": {"full_name": name}},
+            authenticated=True,
+        )
+
+        if isinstance(result, dict):
+            self.user = result
+        else:
+            self.user.setdefault(
+                "user_metadata", {}
+            )["full_name"] = name
+
+        try:
+            self.save_profile(name)
+        except CloudError as error:
+            raise CloudError(
+                "Your account name was updated, but the "
+                "profile table could not be synced: "
+                + str(error)
+            ) from error
+
+        return result
+
+    def change_password(self, new_password):
+        if not self.user or not self.access_token:
+            raise CloudError("Please log in first.")
+
+        if len(new_password) < 8:
+            raise CloudError(
+                "Use a password with at least 8 characters."
+            )
+
+        return self.request(
+            "PUT",
+            "/auth/v1/user",
+            {"password": new_password},
             authenticated=True,
         )
 
@@ -188,7 +241,9 @@ class MerPlatesCloud:
             authenticated=True,
         )
 
-    def create_reservation(self, restaurant_id, booking_date, booking_time, guests):
+    def create_reservation(
+        self, restaurant_id, booking_date, booking_time, guests
+    ):
         if not self.user:
             raise CloudError("Please log in first.")
 
@@ -206,7 +261,9 @@ class MerPlatesCloud:
         )
 
     def cancel_reservation(self, reservation_id):
-        query = urlencode({"id": "eq." + str(int(reservation_id))})
+        query = urlencode({
+            "id": "eq." + str(int(reservation_id))
+        })
         return self.request(
             "DELETE",
             "/rest/v1/reservations?" + query,
