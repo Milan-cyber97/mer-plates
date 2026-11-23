@@ -218,6 +218,29 @@ class BookingScreen(Screen):
             )
             return None
 
+        phone = self.phone_input.text.strip()
+        phone_digits = "".join(c for c in phone if c.isdigit())
+
+        if not phone:
+            show_message(
+                "Missing information",
+                "Please enter your phone number.",
+            )
+            return None
+
+        if (
+            len(phone_digits) < 7
+            or len(phone_digits) > 15
+            or not all(c.isdigit() or c in "+ " for c in phone)
+            or phone.count("+") > 1
+            or ("+" in phone and not phone.startswith("+"))
+        ):
+            show_message(
+                "Invalid phone number",
+                "Please enter a valid phone number.",
+            )
+            return None
+
         date_text = self.date_input.text.strip()
         selected_time = self.time_spinner.text
 
@@ -391,6 +414,7 @@ class BookingScreen(Screen):
             return
 
         restaurant_name = restaurant["name"]
+        booking_phone = self.phone_input.text.strip()
 
         self.booking_in_progress = True
 
@@ -405,6 +429,7 @@ class BookingScreen(Screen):
                     booking_date,
                     booking_time,
                     guests,
+                    booking_phone,
                 )
 
             except Exception as error:

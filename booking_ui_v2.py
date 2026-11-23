@@ -115,6 +115,15 @@ def build_booking_ui(screen, restaurants, times):
     )
     content.add_widget(screen.name_input)
 
+    field_label("PHONE NUMBER")
+    screen.phone_input = input_field(
+        hint="e.g. +447123456789"
+    )
+    screen.phone_input.input_filter = "int"
+    screen.phone_input.input_filter = None
+    screen.phone_input.multiline = False
+    content.add_widget(screen.phone_input)
+
     field_label("RESERVATION DATE")
     screen.date_input = input_field(
         value=date.today().isoformat()

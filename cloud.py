@@ -85,7 +85,7 @@ class MerPlatesCloud:
 
     def book_restaurant_table(
         self, restaurant_id, table_id,
-        booking_date, booking_time, guests
+        booking_date, booking_time, guests, phone_number
     ):
         return self.request(
             "POST",
@@ -96,6 +96,7 @@ class MerPlatesCloud:
                 "p_booking_date": booking_date,
                 "p_booking_time": booking_time,
                 "p_guests": int(guests),
+                "p_phone_number": phone_number,
             },
             authenticated=True,
         )
