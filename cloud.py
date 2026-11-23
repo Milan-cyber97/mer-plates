@@ -20,7 +20,7 @@ class MerPlatesCloud:
         self.refresh_token = None
         self.user = None
 
-    def request(self, method, path, data=None, authenticated=False):
+    def request(self, method, path, data=None, authenticated=False, extra_headers=None):
         if "PASTE_YOUR" in SUPABASE_KEY:
             raise CloudError("Please add your Supabase publishable key.")
 
@@ -28,6 +28,8 @@ class MerPlatesCloud:
             "apikey": SUPABASE_KEY,
             "Content-Type": "application/json",
         }
+        if extra_headers:
+            headers.update(extra_headers)
         if authenticated:
             if not self.access_token:
                 raise CloudError("Please log in first.")
@@ -175,6 +177,7 @@ class MerPlatesCloud:
                 "full_name": name,
             },
             authenticated=True,
+            extra_headers={"Prefer": "resolution=merge-duplicates"},
         )
 
     def update_full_name(self, full_name):
