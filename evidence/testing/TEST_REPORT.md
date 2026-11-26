@@ -39,7 +39,7 @@ profile management and database integration.
 | TC16 | Valid phone number | Reservation created successfully | Booking successful | PASS |
 | TC17 | Database phone storage | Contact number stored | Non-empty phone value confirmed in Supabase | PASS |
 
-## 4. Test Summary
+## 4. Initial Test Summary
 
 - Total recorded checks: 17
 - Full passes: 15
@@ -132,8 +132,8 @@ Relevant Git commits:
 - efd6b3d — Reservation phone number implementation
 - c51db62 — Supabase phone number migration
 
-Existing screenshots were captured before the latest
-phone number feature and may not show the updated form.
+The booking screenshot was updated on 26 November 2026
+to show the new phone number field.
 
 ## 9. Conclusion
 
@@ -144,7 +144,34 @@ profile management and phone number validation.
 Defects discovered during testing informed improvements
 to database permissions and profile update behaviour.
 
-Further regression testing is required before final
-submission, and outstanding limitations must be
-communicated accurately in the technical report.
+The five planned regression tests were subsequently
+completed successfully, as documented in Section 10.
+Outstanding limitations must be communicated accurately
+in the technical report.
+
+
+## 10. Final Regression Testing — 26 November 2026
+
+| ID | Test Case | Actual Result | Status |
+|---|---|---|---|
+| TC18 | Past date validation | Past date rejected with validation message | PASS |
+| TC19 | Past time validation | Please choose a future time | PASS |
+| TC20 | Table capacity validation | Only suitable tables for six or eight guests selectable | PASS |
+| TC21 | Booked table prevention | Previously booked table blocked; alternative table available | PASS |
+| TC22 | Cancellation and table release | Cancelled table becomes available again | PASS |
+
+### Updated Combined Results
+
+- Total recorded checks: 22
+- Full passes: 20
+- Pass with known issue: 1
+- Partial passes: 1
+- Full pass rate: 90.9%
+
+All five planned final regression tests passed on the
+Redmi 12 Android device.
+
+Simultaneous booking requests and cross-account security
+testing have not been independently verified.
+Previously documented authentication limitations remain.
 

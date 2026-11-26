@@ -31,6 +31,11 @@ The application provides a premium-inspired mobile experience where users can ex
 - Restaurant booking interface.
 - Reservation information and management.
 - Reservation cancellation functionality.
+- Customer phone number collection and format validation.
+- Past date and time validation.
+- Table capacity filtering.
+- Prevention of selecting already booked tables.
+- Automatic table availability updates after cancellation.
 
 ### User Profile
 - Profile screen.
@@ -116,24 +121,58 @@ The backend integration is implemented in `cloud.py`, while the interface screen
 
 Deployment requires a correctly configured Supabase project and suitable access policies. Sensitive credentials must not be committed to the repository.
 
+The reservation phone number migration is documented in
+`supabase/migrations/20261123_add_reservation_phone.sql`.
+
+This migration requires the existing Supabase database schema.
+Reservation row-level security policies restrict authenticated
+users to their own reservation records.
+
 ## Testing
 
-Development testing includes:
+The application has been manually tested on a Redmi 12
+Android device using an APK packaged with Buildozer.
 
-- Python syntax validation.
-- Android APK compilation.
-- Installation and launch on a physical Android device.
-- Manual inspection of screen layouts.
-- Verification of profile editing and password-change popup layouts.
+### Recorded Testing Results
 
-Further end-to-end testing should cover registration, login, reservation creation, cancellation, error handling and backend data consistency.
+| Result | Count |
+|---|---:|
+| Full passes | 20 |
+| Pass with known issue | 1 |
+| Partial pass | 1 |
+| Total recorded checks | 22 |
+
+Full pass rate: 90.9%.
+
+Testing covered authentication, profile management,
+password changes, reservation creation and cancellation,
+phone number validation, database storage, date and time
+validation, table capacity and booked table availability.
+
+All five planned final regression tests passed on
+26 November 2026.
+
+These results represent recorded manual checks rather
+than complete system or security coverage.
+
+### Assessment Evidence
+
+- [Formal testing report](evidence/testing/TEST_REPORT.md)
+- [Application screenshots](evidence/screenshots/)
+- [Database migration](supabase/migrations/20261123_add_reservation_phone.sql)
 
 ## Known Limitations
 
-- Full end-to-end test coverage is not yet documented.
+- Email verification redirects to localhost after confirmation.
+- Login with the newly registered test account remains unresolved.
+- Invalid email formats receive a generic error message.
+- Phone number validation checks format rather than ownership.
+- Customer name is validated but not separately stored in reservations.
+- Older booking functions remain available for compatibility.
 - Backend configuration is required for cloud-dependent features.
-- The application is currently a university project prototype rather than a production restaurant booking service.
-- Accessibility, security and usability require further evaluation.
+- Cross-account security and concurrent booking tests remain outstanding.
+- Accessibility, performance and usability require further evaluation.
+- The application is an educational prototype, not a production service.
 
 ## Team Collaboration
 
@@ -151,7 +190,7 @@ The project demonstrates practical application of requirements analysis, softwar
 
 ## Project Status
 
-**Android prototype developed — testing and assessment documentation ongoing.**
+**Android prototype developed — planned manual regression testing completed; final assessment documentation and presentation preparation ongoing.**
 
 ## Licence
 
