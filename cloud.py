@@ -129,20 +129,29 @@ class MerPlatesCloud:
         )
 
     def register(self, email, password, full_name):
+        redirect_url = (
+            SUPABASE_URL.rstrip("/")
+            + "/functions/v1/email-confirmation"
+        )
+
+        signup_path = "/auth/v1/signup?" + urlencode({
+            "redirect_to": redirect_url
+        })
+
         result = self.request(
             "POST",
-            "/auth/v1/signup",
+            signup_path,
             {
                 "email": email.strip(),
                 "password": password,
                 "data": {"full_name": full_name.strip()},
             },
         )
+
         self._save_session(result)
         if self.access_token:
             self.save_profile(full_name)
         return result
-
     def login(self, email, password):
         result = self.request(
             "POST",
