@@ -1,4 +1,4 @@
-<mxfile host="app.diagrams.net" pages="2">
+<mxfile host="Electron" pages="2">
   <diagram name="Booking sequence" id="0">
     <mxGraphModel dx="5" dy="3" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1100" math="0" shadow="0">
       <root>
@@ -8,7 +8,7 @@
     </mxGraphModel>
   </diagram>
   <diagram name="Booking sequence" id="5RGbBkvmafPd3I4RKf-G">
-    <mxGraphModel dx="2764" dy="1775" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1800" pageHeight="1800" math="0" shadow="0">
+    <mxGraphModel dx="1683" dy="1222" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1800" pageHeight="1800" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -37,13 +37,7 @@
           <mxGeometry height="119" width="1630" x="35" y="336" as="geometry" />
         </mxCell>
         <mxCell id="15" parent="1" style="fillColor=none;strokeColor=#17365D;strokeWidth=1.5;" value="" vertex="1">
-          <mxGeometry height="343" width="1630" x="35" y="686" as="geometry" />
-        </mxCell>
-        <mxCell id="17" edge="1" parent="1" style="html=1;strokeColor=#17365D;strokeWidth=1.5;endArrow=none;endFill=0;dashed=1;fontSize=14;fontColor=#17365D;labelBackgroundColor=#FFFFFF;" value="">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="35" y="798" as="sourcePoint" />
-            <mxPoint x="1665" y="798" as="targetPoint" />
-          </mxGeometry>
+          <mxGeometry height="119" width="1630" x="21" y="677" as="geometry" />
         </mxCell>
         <mxCell id="20" parent="1" style="fillColor=none;strokeColor=#17365D;strokeWidth=1.5;" value="" vertex="1">
           <mxGeometry height="112" width="1630" x="35" y="1169" as="geometry" />
@@ -261,8 +255,8 @@
         <mxCell id="149" parent="1" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;align=center;verticalAlign=middle;fontColor=#17365D;fontSize=15;spacing=0;" value="Exception" vertex="1">
           <mxGeometry height="22" width="130" x="930" y="710" as="geometry" />
         </mxCell>
-        <mxCell id="150" parent="1" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;align=center;verticalAlign=middle;fontColor=#17365D;fontSize=15;spacing=0;" value="show_error(message)" vertex="1">
-          <mxGeometry height="22" width="164" x="418" y="749" as="geometry" />
+        <mxCell id="150" parent="1" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;align=center;verticalAlign=middle;fontColor=#17365D;fontSize=15;spacing=0;" value="show_error(message); stop current booking attempt" vertex="1">
+          <mxGeometry height="22" width="462" x="362" y="744" as="geometry" />
         </mxCell>
         <mxCell id="151" parent="1" style="text;html=1;whiteSpace=wrap;overflow=hidden;strokeColor=none;fillColor=#FFFFFF;align=center;verticalAlign=middle;fontColor=#17365D;fontSize=15;spacing=0;" value="Table data" vertex="1">
           <mxGeometry height="22" width="130" x="930" y="818" as="geometry" />
@@ -315,7 +309,7 @@
         <mxCell id="14" parent="1" style="text;html=1;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;fontColor=#17365D;fontSize=14;" value="[booking details invalid]" vertex="1">
           <mxGeometry height="24" width="199.5" x="105" y="339" as="geometry" />
         </mxCell>
-        <mxCell id="16" parent="1" style="fillColor=#DCE8F5;strokeColor=#17365D;fontColor=#17365D;fontStyle=1;fontSize=14;" value="alt" vertex="1">
+        <mxCell id="16" parent="1" style="fillColor=#DCE8F5;strokeColor=#17365D;fontColor=#17365D;fontStyle=1;fontSize=14;" value="break" vertex="1">
           <mxGeometry height="35" width="65" x="35" y="686" as="geometry" />
         </mxCell>
         <mxCell id="18" parent="1" style="text;html=1;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;fontColor=#17365D;fontSize=14;fontStyle=1;" value="[tables returned]" vertex="1">

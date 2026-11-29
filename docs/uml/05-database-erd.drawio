@@ -1,13 +1,13 @@
-<mxfile host="app.diagrams.net">
+<mxfile host="Electron">
   <diagram name="MER PLATES ERD" id="0">
-    <mxGraphModel dx="1548" dy="994" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1526" pageHeight="1024" math="0" shadow="0">
+    <mxGraphModel dx="1759" dy="1277" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1526" pageHeight="1024" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=27;fontColor=#17365D;whiteSpace=wrap;" value="&lt;b&gt;MER PLATES | Database Entity Relationship Diagram&lt;/b&gt;" vertex="1">
           <mxGeometry height="42" width="1400" x="30" y="15" as="geometry" />
         </mxCell>
-        <mxCell id="sub" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontColor=#17365D;whiteSpace=wrap;" value="Supabase PostgreSQL • physical schema • public tables and authentication reference" vertex="1">
+        <mxCell id="sub" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontColor=#17365D;whiteSpace=wrap;" value="Supabase PostgreSQL | Selected public tables and auth.users reference | Verified schema and reservation constraints" vertex="1">
           <mxGeometry height="30" width="1400" x="30" y="60" as="geometry" />
         </mxCell>
         <mxCell id="u" parent="1" style="rounded=0;fillColor=#FFFFFF;strokeColor=#17365D;html=1;verticalAlign=top;fontSize=1;fontColor=#FFFFFF;" value="auth.users (reference)" vertex="1">
@@ -343,7 +343,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e9" edge="1" parent="1" source="t" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#56708D;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0;exitY=0.7;entryX=1;entryY=0.85;dashed=1;" target="r">
+        <mxCell id="e9" edge="1" parent="1" source="t" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#56708D;strokeWidth=1.5;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0;exitY=0.7;entryX=1;entryY=0.85;dashed=1;" target="r">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="790" y="558" />
@@ -351,11 +351,11 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="legend" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontColor=#17365D;whiteSpace=wrap;" value="&lt;b&gt;Legend&lt;/b&gt;   PK = primary key • FK = foreign key • UQ = unique • ? = nullable • REF = logical reference (FK not verified)" vertex="1">
-          <mxGeometry height="30" width="1500" x="30" y="765" as="geometry" />
+        <mxCell id="legend" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontColor=#17365D;whiteSpace=wrap;" value="&lt;b&gt;Legend: PK = primary key | FK = foreign key | UQ = unique | ? = nullable | REF = logical reference without a foreign key constraint&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="1531" x="30" y="765" as="geometry" />
         </mxCell>
-        <mxCell id="note" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#17365D;whiteSpace=wrap;" value="Solid connectors: visible schema relationships. Dashed connector: booking SQL links reservations.table_id to restaurant_tables.id; database constraint not confirmed. For this dashed link, a reservation may reference zero or one table." vertex="1">
-          <mxGeometry height="55" width="1500" x="30" y="800" as="geometry" />
+        <mxCell id="note" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#17365D;whiteSpace=wrap;" value="&lt;div&gt;Solid connectors represent verified schema relationships. The dashed connector represents a logical relationship between reservations.table_id and restaurant_tables.id without a foreign key constraint. A reservation may reference zero or one table.&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Verified reservation constraints: guest count must be between 1 and 10. The GiST exclusion constraint prevents overlapping two-hour reservations for the same non-NULL table ID. Back-to-back reservations are permitted.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="55" width="1598" x="31" y="848" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

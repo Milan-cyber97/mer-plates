@@ -1,6 +1,6 @@
-<mxfile host="app.diagrams.net">
+<mxfile host="Electron">
   <diagram name="Class diagram" id="0">
-    <mxGraphModel dx="1613" dy="1035" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1050" math="0" shadow="0">
+    <mxGraphModel dx="695" dy="560" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1050" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -73,8 +73,8 @@
         <mxCell id="ca" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#142B46;strokeColor=#365777;fillColor=#F1F5F9;align=left;spacing=8;fontSize=13;" value="+ access_token&lt;br&gt;+ refresh_token&lt;br&gt;+ user" vertex="1">
           <mxGeometry height="65" width="760" x="420" y="705" as="geometry" />
         </mxCell>
-        <mxCell id="co" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#142B46;strokeColor=#365777;fillColor=#FFFFFF;align=left;spacing=8;fontSize=13;" value="+ request(method, path, data, authenticated, extra_headers)&lt;br&gt;+ register(email, password, full_name)&lt;br&gt;+ login(email, password)&lt;br&gt;+ get_restaurants()&lt;br&gt;+ get_menu_items(restaurant_id)&lt;br&gt;+ get_available_tables(restaurant_id, booking_date, booking_time, guests)&lt;br&gt;+ book_restaurant_table(restaurant_id, table_id, booking_date, booking_time, guests, phone_number)&lt;br&gt;+ get_reservations() &amp;nbsp;&amp;nbsp; + cancel_reservation(reservation_id)&lt;br&gt;+ update_full_name(full_name) &amp;nbsp;&amp;nbsp; + change_password(new_password) &amp;nbsp;&amp;nbsp; + logout()" vertex="1">
-          <mxGeometry height="185" width="760" x="420" y="770" as="geometry" />
+        <mxCell id="co" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#142B46;strokeColor=#365777;fillColor=#FFFFFF;align=left;spacing=8;fontSize=13;" value="&lt;div&gt;+ request(method, path, data=None, authenticated=False, extra_headers=None)&lt;/div&gt;&lt;div&gt;+ register(email, password, full_name)&lt;/div&gt;&lt;div&gt;+ login(email, password)&lt;/div&gt;&lt;div&gt;+ get_restaurants()&lt;/div&gt;&lt;div&gt;+ get_menu_items(restaurant_id)&lt;/div&gt;&lt;div&gt;+ get_available_tables(restaurant_id, booking_date, booking_time, guests)&lt;/div&gt;&lt;div&gt;+ book_restaurant_table(restaurant_id, table_id, booking_date, booking_time, guests, phone_number)&lt;/div&gt;&lt;div&gt;+ get_reservations()&lt;/div&gt;&lt;div&gt;+ cancel_reservation(reservation_id)&lt;/div&gt;&lt;div&gt;+ save_profile(full_name)&lt;/div&gt;&lt;div&gt;+ update_full_name(full_name)&lt;/div&gt;&lt;div&gt;+ change_password(new_password)&lt;/div&gt;&lt;div&gt;+ logout()&lt;/div&gt;" vertex="1">
+          <mxGeometry height="221" width="760" x="420" y="770" as="geometry" />
         </mxCell>
         <mxCell id="inhauth" edge="1" parent="1" source="auth" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=0;strokeColor=#365777;exitX=0.5;exitY=0;entryX=0.14285714285714285;entryY=1;" target="screen">
           <mxGeometry relative="1" as="geometry" />
@@ -112,11 +112,11 @@
         <mxCell id="depprofile" edge="1" parent="1" source="profile" style="edgeStyle=orthogonalEdgeStyle;dashed=1;endArrow=open;strokeColor=#64748B;exitX=0.5;exitY=1;entryX=0.8571428571428571;entryY=0;" target="cloud">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="bt" edge="1" parent="1" source="book" style="edgeStyle=orthogonalEdgeStyle;dashed=1;endArrow=open;startArrow=open;strokeColor=#365777;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="table">
+        <mxCell id="bt" edge="1" parent="1" source="book" style="edgeStyle=orthogonalEdgeStyle;dashed=0;endArrow=none;startArrow=none;strokeColor=#365777;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endFill=0;" target="table">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="note" parent="1" style="text;html=1;fontSize=13;align=left;fontColor=#64748B;" value="Solid hollow triangle: inheritance  |  Dashed open arrow: dependency  |  Selected members only; UI widgets and helper methods omitted." vertex="1">
-          <mxGeometry height="35" width="1500" x="40" y="980" as="geometry" />
+          <mxGeometry height="35" width="1500" x="40" y="1008" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

@@ -1,6 +1,6 @@
-<mxfile host="app.diagrams.net">
+<mxfile host="Electron">
   <diagram name="Booking Activity" id="0">
-    <mxGraphModel dx="1548" dy="994" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="1000" math="0" shadow="0">
+    <mxGraphModel dx="1419" dy="1144" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="1000" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -67,7 +67,7 @@
         <mxCell id="clear" parent="1" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;strokeColor=#365777;fontColor=#142B46;strokeWidth=1.5;rounded=1;arcSize=18;fillColor=#EDF3F9;" value="Clear name and selected table" vertex="1">
           <mxGeometry height="65" width="210" x="1250" y="535" as="geometry" />
         </mxCell>
-        <mxCell id="end" parent="1" style="shape=doubleEllipse;fillColor=#142B46;strokeColor=#142B46;" value="" vertex="1">
+        <mxCell id="end" parent="1" style="ellipse;html=1;shape=endState;fillColor=strokeColor;strokeColor=#142B46;" value="" vertex="1">
           <mxGeometry height="30" width="30" x="1340" y="655" as="geometry" />
         </mxCell>
         <mxCell id="note" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#142B46;align=left;fontSize=15;whiteSpace=wrap;" value="Validation includes name, phone, future date/time, 1–10 guests, restaurant ID, table selection freshness, table data and capacity. Error paths return control to the customer; retries are manual." vertex="1">
@@ -137,25 +137,25 @@
         <mxCell id="e16" edge="1" parent="1" source="clear" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#475569;fontSize=13;fontFamily=Arial;labelBackgroundColor=#FFFFFF;" target="end" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="endbad" parent="1" style="shape=doubleEllipse;fillColor=#142B46;strokeColor=#142B46;" value="" vertex="1">
-          <mxGeometry height="26" width="26" x="112" y="550" as="geometry" />
+        <mxCell id="endbad" parent="1" style="ellipse;html=1;shape=endState;fillColor=strokeColor;strokeColor=#142B46;" value="" vertex="1">
+          <mxGeometry height="26" width="26" x="100" y="555" as="geometry" />
         </mxCell>
         <mxCell id="eendbad" edge="1" parent="1" source="bad" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#475569;fontSize=13;fontFamily=Arial;labelBackgroundColor=#FFFFFF;" target="endbad" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="endignore" parent="1" style="shape=doubleEllipse;fillColor=#142B46;strokeColor=#142B46;" value="" vertex="1">
+        <mxCell id="endignore" parent="1" style="ellipse;html=1;shape=endState;fillColor=strokeColor;strokeColor=#142B46;" value="" vertex="1">
           <mxGeometry height="26" width="26" x="892" y="350" as="geometry" />
         </mxCell>
         <mxCell id="eendignore" edge="1" parent="1" source="ignore" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#475569;fontSize=13;fontFamily=Arial;labelBackgroundColor=#FFFFFF;" target="endignore" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="endfix" parent="1" style="shape=doubleEllipse;fillColor=#142B46;strokeColor=#142B46;" value="" vertex="1">
+        <mxCell id="endfix" parent="1" style="ellipse;html=1;shape=endState;fillColor=strokeColor;strokeColor=#142B46;" value="" vertex="1">
           <mxGeometry height="26" width="26" x="630" y="735" as="geometry" />
         </mxCell>
         <mxCell id="eendfix" edge="1" parent="1" source="fix" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#475569;fontSize=13;fontFamily=Arial;labelBackgroundColor=#FFFFFF;" target="endfix" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="endfail" parent="1" style="shape=doubleEllipse;fillColor=#142B46;strokeColor=#142B46;" value="" vertex="1">
+        <mxCell id="endfail" parent="1" style="ellipse;html=1;shape=endState;fillColor=strokeColor;strokeColor=#142B46;" value="" vertex="1">
           <mxGeometry height="26" width="26" x="1105" y="535" as="geometry" />
         </mxCell>
         <mxCell id="eendfail" edge="1" parent="1" source="fail" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#475569;fontSize=13;fontFamily=Arial;labelBackgroundColor=#FFFFFF;" target="endfail" value="">

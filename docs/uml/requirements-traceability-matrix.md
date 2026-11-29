@@ -121,3 +121,155 @@ It supports systematic verification, identifies areas requiring further evaluati
 MER PLATES (2026). Software Requirements Specification, application source code, Supabase database schema and system design diagrams. Internal group project documentation.
 
 Ravensbourne University London (2026). Software Engineering (CMS22202): Assessment Brief 2026–27.
+## Recorded Testing Evidence
+
+### Manual Functional and Integration Testing
+
+Source: evidence/testing/TEST_REPORT.md
+
+- Test device: Redmi 12 Android
+- Final regression testing: 26 November 2026
+- Total recorded checks: 22
+- Full passes: 20
+- Pass with known issue: 1
+- Partial passes: 1
+- Full pass rate: 90.9%
+
+### Automated Unit Testing
+
+Source: evidence/testing/UNIT_TEST_REPORT.md
+
+- Test date: 27 November 2026
+- Testing framework: Python unittest and unittest.mock
+- Total automated tests: 15
+- Passed: 15
+- Failed: 0
+- Errors: 0
+- Pass rate: 100%
+- Execution time: 0.034 seconds
+
+Automated testing covers authentication, session
+management, password validation, profile validation,
+profile upsert requests, restaurant ID validation,
+table availability requests, reservation phone
+payloads, cancellation requests, unauthenticated
+request rejection, JSON response handling and
+HTTP/network error handling.
+
+### Testing Limitations
+
+- Email verification redirects to localhost.
+- Login with newly registered accounts remains unresolved.
+- Invalid email formats receive generic error feedback.
+- Cross-account security testing remains outstanding.
+- Simultaneous reservation requests remain unverified.
+- Phone number ownership is not verified.
+- Performance testing remains incomplete.
+- Manual testing primarily covers one Android device.
+- Automated tests use mocked backend responses and
+  do not verify live database transactions, RLS
+  enforcement or Android user interface behaviour.
+
+Passing automated unit tests must not be interpreted
+as complete end-to-end system verification.
+
+## Manual Test Traceability
+
+| Test ID | Test Description | Requirement | Result |
+|---|---|---|---|
+| TC01 | Create reservation | FR-06, FR-07 | PASS |
+| TC02 | Cancel reservation | FR-08 | PASS |
+| TC03 | Register and verify email | FR-01 | PASS WITH ISSUE |
+| TC04 | Existing account login | FR-02 | PASS |
+| TC05 | Repeated profile updates | FR-09 | PASS |
+| TC06 | Change password | FR-10 | PASS |
+| TC07 | Logout | FR-11 | PASS |
+| TC08 | Incorrect password | FR-02, NFR-06 | PASS |
+| TC09 | Empty login fields | FR-02, NFR-06 | PASS |
+| TC10 | Invalid email format | FR-02, NFR-06 | PARTIAL PASS |
+| TC11 | Password masking | NFR-02 | PASS |
+| TC12 | Missing customer name | FR-06, NFR-06 | PASS |
+| TC13 | Empty phone number | FR-12 | PASS |
+| TC14 | Phone number too short | FR-12 | PASS |
+| TC15 | Letters in phone number | FR-12 | PASS |
+| TC16 | Valid phone number | FR-12, FR-06 | PASS |
+| TC17 | Database phone storage | FR-12, NFR-05 | PASS |
+| TC18 | Past date validation | FR-13 | PASS |
+| TC19 | Past time validation | FR-13 | PASS |
+| TC20 | Table capacity validation | FR-05, FR-14 | PASS |
+| TC21 | Booked table prevention | FR-05, FR-15 | PASS |
+| TC22 | Cancellation and table release | FR-08, FR-16 | PASS |
+
+Source: [Manual Testing Report](../../evidence/testing/TEST_REPORT.md)
+
+The mappings identify relevant requirements supported
+by recorded manual testing. They do not establish
+complete verification of every mapped requirement.
+
+TC21 verifies booked table prevention but does not
+establish protection against simultaneous booking
+requests.
+
+## Automated Unit Test Traceability
+
+| Automated Test Coverage | Related Requirement |
+|---|---|
+| Authentication and session management | FR-01, FR-02, FR-11, NFR-02 |
+| Password validation | FR-10, NFR-02 |
+| Profile validation and upsert requests | FR-09, NFR-05 |
+| Restaurant ID validation | FR-04 |
+| Table availability requests | FR-05 |
+| Reservation phone number payload | FR-06, FR-12 |
+| Reservation cancellation requests | FR-08 |
+| Unauthenticated request rejection | NFR-02 |
+| JSON response handling | NFR-05, NFR-06 |
+| HTTP and network error handling | NFR-05, NFR-06 |
+
+Source: [Automated Unit Testing Report](../../evidence/testing/UNIT_TEST_REPORT.md)
+
+All 15 automated unit tests passed on 27 November 2026.
+
+The mappings are based on documented test coverage
+categories rather than individual test method names.
+
+Mocked backend tests provide evidence of backend logic
+and request handling but do not independently verify
+live database transactions, row-level security,
+Android UI behaviour or concurrent reservations.
+
+## Overall Requirements Coverage
+
+The updated requirements specification contains:
+
+- 16 functional requirements (FR-01 to FR-16).
+- 9 non-functional requirements (NFR-01 to NFR-09).
+- 25 requirements in total.
+
+The traceability matrix incorporates evidence from
+22 manual checks and 15 automated unit tests.
+
+### Outstanding Verification
+
+| Requirement | Outstanding Verification |
+|---|---|
+| FR-01 | Email verification redirect |
+| FR-02 | Newly registered account login |
+| FR-03 | Dedicated restaurant browsing tests |
+| FR-04 | Restaurant details and menu display tests |
+| FR-11 | Server-side session invalidation |
+| FR-15 | Simultaneous reservation requests |
+| NFR-01 | Structured usability evaluation |
+| NFR-02 | Comprehensive security testing |
+| NFR-03 | Cross-account access testing |
+| NFR-04 | Measured application response times |
+| NFR-05 | Extended reliability testing |
+| NFR-07 | Formal maintainability assessment |
+| NFR-08 | Testing across additional Android devices |
+| NFR-09 | Formal accessibility evaluation |
+
+The available testing evidence supports the main
+reservation workflow and backend request handling.
+
+However, complete verification of all 25 requirements
+has not yet been established. Outstanding limitations
+must remain visible in the technical documentation.

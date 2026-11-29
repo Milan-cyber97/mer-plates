@@ -79,7 +79,12 @@ Each requirement is assigned a unique identifier to support system design, testi
 | FR-08 | Cancel Reservation | The system shall allow customers to cancel their reservations. |
 | FR-09 | Profile Management | The system shall allow customers to update their personal name. |
 | FR-10 | Password Management | The system shall allow authenticated customers to change their password. |
-| FR-11 | Logout | The system shall allow customers to securely end their authenticated session. |
+| FR-11 | Logout | The system shall allow customers to log out, clear locally held authentication session information and return to the login screen. |
+| FR-12 | Phone Number Validation | The system shall require a valid booking phone number containing 7–15 digits, allowing spaces and an optional leading plus sign. |
+| FR-13 | Booking Date and Time Validation | The system shall reject past booking dates and times. |
+| FR-14 | Table Capacity Validation | The system shall prevent customers from selecting tables with insufficient capacity for their party size. |
+| FR-15 | Reservation Conflict Prevention | The system shall prevent conflicting reservations for the same restaurant table. |
+| FR-16 | Table Availability After Cancellation | The system shall make a cancelled reservation's table available again for the relevant booking slot, provided no other reservation prevents availability. | 
 
 These requirements define the expected functionality of the MER PLATES application and provide a foundation for UML modelling, acceptance criteria and system testing.
 
@@ -95,15 +100,23 @@ These requirements support the development of a secure, reliable, maintainable a
 
 | ID | Category | Requirement |
 |---|---|---|
-| NFR-01 | Usability | The system shall provide consistent navigation, clear instructions and understandable reservation controls. |
-| NFR-02 | Security | The system shall require authentication before allowing access to protected customer operations. |
-| NFR-03 | Privacy | The system shall protect customer information against unauthorised access and modification. |
-| NFR-04 | Performance | The system shall retrieve restaurant information and process reservations within an agreed acceptable response time. |
-| NFR-05 | Reliability | The system shall maintain consistent reservation records between the application and the Supabase database. |
-| NFR-06 | Error Handling | The system shall display clear feedback when authentication, validation, network or reservation operations fail. |
-| NFR-07 | Maintainability | The application shall use organised source code, clear documentation and version control to support future maintenance. |
-| NFR-08 | Compatibility | The application shall operate correctly within its intended Android environment. |
-| NFR-09 | Accessibility | The system shall provide readable text, sufficient colour contrast and understandable navigation controls. |
+
+| NFR-01 | Usability | At least 90% of participants in a planned usability evaluation should complete a reservation without assistance. |
+| NFR-02 | Security | Protected backend requests shall require authentication, and password input fields shall mask entered characters. |
+| NFR-03 | Privacy | Customers shall only be permitted to access and modify their own personal and reservation records. |
+| NFR-04 | Performance | At least 95% of standard restaurant browsing and reservation requests should complete within 3 seconds under normal network conditions. |
+| NFR-05 | Reliability | All successful reservation creation and cancellation operations in integration testing shall produce consistent application and database records. |
+| NFR-06 | Error Handling | All tested invalid inputs and failed authentication, network and reservation operations shall display understandable error feedback. |
+| NFR-07 | Maintainability | All source code changes shall be tracked through Git, with major changes supported by documentation and peer review. |
+| NFR-08 | Compatibility | The main customer workflows should pass functional testing on at least two Android device configurations. |
+| NFR-09 | Accessibility | Normal-sized text should achieve a minimum contrast ratio of 4.5:1, with readable labels and understandable navigation controls. |
+
+The numerical usability, performance, compatibility
+and accessibility targets are proposed acceptance
+targets rather than verified achievements.
+
+Further testing is required to establish whether
+the application satisfies these targets.
 
 These non-functional requirements represent the expected quality standards of the MER PLATES application.
 
@@ -120,6 +133,12 @@ Compliance with these requirements must be evaluated through appropriate testing
 | US-04 | As a customer, I want to reserve a table so that I can plan my visit. | A valid booking is stored successfully. |
 | US-05 | As a customer, I want to view and cancel reservations so that I can manage my bookings. | Reservations are displayed and cancellation updates the relevant record. |
 | US-06 | As a customer, I want to update my profile so that my information remains accurate. | Valid profile changes are saved. |
+| US-07 | As a customer, I want to provide a valid phone number so that the restaurant can contact me about my reservation. | Phone numbers containing 7–15 digits are accepted, with spaces and an optional leading plus sign. Invalid phone numbers are rejected. |
+| US-08 | As a customer, I want to select a future booking date and time. | Past booking dates and times are rejected with appropriate feedback. |
+| US-09 | As a customer, I want to select a table suitable for my party size. | Tables with insufficient capacity cannot be selected. |
+| US-10 | As a customer, I want to reserve a table without conflicting bookings. | A conflicting reservation for the same table is rejected and an appropriate error message is displayed. |
+| US-11 | As a customer, I want cancelled reservations to release table availability. | After successful cancellation, the table becomes available for the relevant booking slot if no other reservation prevents availability. |
+
 
 Acceptance criteria define expected outcomes.
 They do not represent completed test results.
@@ -158,6 +177,24 @@ and should not be presented as completed functionality.
 - Production-level reliability and scalability
   have not been established.
 
+### Current Authentication and Security Limitations
+
+- Email verification redirects to localhost after
+  successful confirmation.
+- Login with newly registered test accounts remains
+  unresolved.
+- Invalid email formats receive generic error messages.
+- Cross-account access and row-level security
+  enforcement require further testing.
+- Logout clears locally held session information,
+  but server-side session invalidation is not verified.
+- Phone number validation checks format rather
+  than ownership.
+
+These limitations are acknowledged to avoid
+overstating the application's authentication
+and security capabilities.
+
 ## 10. Requirements Traceability
 
 | Requirement | Source File | Implementation Reference |
@@ -173,6 +210,11 @@ and should not be presented as completed functionality.
 | FR-09 | profile_screen.py, cloud.py | show_personal(), update_full_name() |
 | FR-10 | profile_screen.py, cloud.py | show_settings(), change_password() |
 | FR-11 | profile_screen.py, cloud.py | logout() |
+| FR-12 | app.py, Supabase booking migration | validate_booking_details(), book_restaurant_table() |
+| FR-13 | app.py, Supabase booking migration | validate_booking_details(), booking date and time validation |
+| FR-14 | app.py, table_selection.py | display_tables(), BookingScreen.confirm() |
+| FR-15 | cloud.py, Supabase booking migration | book_restaurant_table(), reservation conflict handling |
+| FR-16 | app.py, cloud.py | cancel_reservation(), get_available_tables() |
 
 ## 11. References
 
