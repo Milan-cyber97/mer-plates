@@ -1,6 +1,6 @@
 ## Development Process and Collaboration
 
-The development of MER PLATES followed an iterative Agile approach, with implementation divided into manageable tasks covering application development, backend integration, testing and documentation. GitHub Issues supported task allocation, progress monitoring and individual accountability, while sprint planning and project milestones provided a structured development process. My primary responsibility was the technical implementation of the Android application and its integration with the Supabase backend (MER PLATES Development Team, 2026a).
+The development of MER PLATES followed an iterative Agile approach, with implementation divided into manageable tasks covering application development, backend integration, testing and documentation. During later development, GitHub Issues, Kanban tracking and sprint planning supported task allocation, progress monitoring and individual accountability. My primary responsibility was the technical implementation of the Android application and its integration with the Supabase backend (MER PLATES Development Team, 2026a).
 
 The application was developed using Python and the Kivy framework to provide an interactive restaurant reservation interface. The initial implementation was recorded in commit `7be37cd`, followed by substantial improvements to restaurant discovery, booking functionality and backend integration in commit `9758c57`. Supabase supported authentication, profile management and persistent reservation data, enabling the application to communicate with a centralised database rather than relying exclusively on local storage.
 
@@ -13,7 +13,6 @@ Automated continuous integration was configured using GitHub Actions in commit `
 The development process also emphasised maintainability and reproducibility through README documentation, database migration records and Android screenshot evidence. These artefacts supported communication between team members and provided evidence of implementation progress.
 
 Overall, the iterative development approach enabled technical improvements to be introduced progressively while maintaining a documented contribution history. However, reliance on manual review rather than enforced branch protection introduced a governance limitation. Future development should incorporate stronger automated merge controls, clearer integration requirements and earlier coordination of authentication and database changes to reduce integration risks.
-
 
 Formal Kanban tracking was introduced later in development. The retrospective [risk and change register](../../evidence/planning/RISK_AND_CHANGE_REGISTER.md) records mitigation measures, implementation changes and unresolved risks, supporting transparent evaluation of the development process.
 
@@ -37,16 +36,15 @@ Future improvements should prioritise live authentication regression testing, co
 
 Overall, the combination of manual testing, automated unit testing and independent evaluation provided meaningful evidence of functional achievement while exposing areas requiring further development. The evaluation demonstrates a working application with documented limitations rather than a fully validated production system.
 
-
 ### Representative Regression Test Results
 
-| Test ID | Test scenario | Expected result | Recorded result |
-|---|---|---|---|
-| TC18 | Past booking date | Reject booking | Pass |
-| TC19 | Past booking time | Reject booking | Pass |
-| TC20 | Table capacity | Enforce suitable capacity | Pass |
-| TC21 | Already booked table | Prevent another booking | Pass |
-| TC22 | Reservation cancellation | Restore table availability | Pass |
+| Test ID | Test scenario | Expected result | Actual result | Status |
+|---|---|---|---|---|
+| TC18 | Past date validation | Reject past date | Past date rejected with validation message | Pass |
+| TC19 | Past time validation | Reject past time | Please choose a future time | Pass |
+| TC20 | Table capacity validation | Enforce suitable capacity | Only suitable tables for six or eight guests selectable | Pass |
+| TC21 | Booked table prevention | Prevent duplicate booking | Previously booked table blocked; alternative table available | Pass |
+| TC22 | Cancellation and table release | Restore availability | Cancelled table becomes available again | Pass |
 
 Source: [Manual Testing Report](../../evidence/testing/TEST_REPORT.md). Tests were recorded on a Redmi 12. Simultaneous booking requests remain unverified.
 
