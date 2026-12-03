@@ -14,6 +14,9 @@ The development process also emphasised maintainability and reproducibility thro
 
 Overall, the iterative development approach enabled technical improvements to be introduced progressively while maintaining a documented contribution history. However, reliance on manual review rather than enforced branch protection introduced a governance limitation. Future development should incorporate stronger automated merge controls, clearer integration requirements and earlier coordination of authentication and database changes to reduce integration risks.
 
+
+Formal Kanban tracking was introduced later in development. The retrospective [risk and change register](../../evidence/planning/RISK_AND_CHANGE_REGISTER.md) records mitigation measures, implementation changes and unresolved risks, supporting transparent evaluation of the development process.
+
 ## Testing and Product Evaluation
 
 Testing was conducted through manual functional testing, Android regression testing and automated Python unit testing. The objective was to evaluate whether MER PLATES satisfied its principal functional requirements while identifying technical limitations that could affect reliability, security and user experience.
@@ -33,6 +36,19 @@ The product demonstrated successful implementation of its principal restaurant d
 Future improvements should prioritise live authentication regression testing, concurrent reservation testing, database permission restrictions and accessibility enhancements. Additional testing across different Android devices and screen sizes would strengthen confidence in application compatibility.
 
 Overall, the combination of manual testing, automated unit testing and independent evaluation provided meaningful evidence of functional achievement while exposing areas requiring further development. The evaluation demonstrates a working application with documented limitations rather than a fully validated production system.
+
+
+### Representative Regression Test Results
+
+| Test ID | Test scenario | Expected result | Recorded result |
+|---|---|---|---|
+| TC18 | Past booking date | Reject booking | Pass |
+| TC19 | Past booking time | Reject booking | Pass |
+| TC20 | Table capacity | Enforce suitable capacity | Pass |
+| TC21 | Already booked table | Prevent another booking | Pass |
+| TC22 | Reservation cancellation | Restore table availability | Pass |
+
+Source: [Manual Testing Report](../../evidence/testing/TEST_REPORT.md). Tests were recorded on a Redmi 12. Simultaneous booking requests remain unverified.
 
 ## Harvard References
 MER PLATES Development Team (2026a) *MER PLATES application source code and development history*. Available at: https://github.com/Milan-cyber97/mer-plates (Accessed: 3 December 2026).
