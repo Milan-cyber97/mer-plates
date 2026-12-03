@@ -54,3 +54,31 @@ Additional evidence provided by Milan must be attributed separately. Reported de
 The evaluation demonstrated that existing-user authentication, input validation, restaurant browsing, search and filtering operated successfully in the tested scenarios. However, limitations were identified in reservation functionality, menu access and booking information presentation.
 
 Further investigation and regression testing are recommended before the application is considered fully functional.
+
+## Follow-up Regression Testing - 3 December 2026
+
+Additional independent functional testing was conducted to address previously incomplete scenarios.
+
+| Test ID | Retest Result |
+|---|---|
+| FT01 | Registration workflow and subsequent successful login evidenced; account linkage requires confirmation |
+| FT02 | Verification email received; redirect retest deferred |
+| FT09 | Restaurant menu successfully displayed |
+| FT10 | Reservation successfully created and displayed |
+| FT11 | New reservation information displayed correctly |
+| FT12 | Reservation successfully cancelled |
+| FT13 | Profile name updated and retained during navigation |
+| FT14 | Logout successfully returned the user to the sign-in screen |
+| FT15 | Profile and bookings inaccessible after logout; Escape-key navigation requires further review |
+
+### Updated Conclusion
+
+The follow-up evaluation demonstrated improvements in restaurant menu access, reservation creation, cancellation and profile management.
+
+Sixteen additional screenshots were collected to support the regression testing activities.
+
+The earlier findings are retained for traceability. Successful retesting does not guarantee that previously identified defects have been permanently resolved.
+
+Email verification redirect testing remains deferred. Escape-key navigation after logout requires further investigation, although access to profile and booking information was reported as restricted.
+
+No application source code or database configuration was modified during this documentation update.

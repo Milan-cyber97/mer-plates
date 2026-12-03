@@ -1,27 +1,36 @@
 ﻿# MER PLATES - Functional Testing Evidence Index
 
-**Tester:** Erika Shrestha
+**Author:** Erika Shrestha
 **Issue:** #29
-**Date:** 1 December 2026
 
-| Evidence | Description |
-|---|---|
-| FT03_01 | Valid login form |
-| FT03_02 | Successful login confirmation |
-| FT04_01 | Invalid login credentials |
-| FT04_02 | Login rejection message |
-| FT05_01 | Invalid email input |
-| FT05_02 | Email validation feedback |
-| FT07_01 | Application home page |
-| FT07_02 | Restaurant listings |
-| FT08_01 | Successful restaurant search |
-| FT08_02 | Search with no matching results |
-| FT08_03 | Cuisine filtering |
-| FT09_01 | Restaurant details page |
-| FT11_01 | Account with no booking history |
-| FT11_02 | Empty upcoming bookings section |
-| FT11_03 | Existing past booking history |
-
-All screenshots are located in the evidence directory.
-
-Additional evidence from the technical lead will be documented separately. Pending and blocked tests are not classified as passed.
+- [FT01_02_Registration_Input](evidence/FT01_02_Registration_Input.png)
+- [FT01_03_Sign_In_Form](evidence/FT01_03_Sign_In_Form.png)
+- [FT01_04_New_Account_Login_Success](evidence/FT01_04_New_Account_Login_Success.png)
+- [FT02_01_Verification_Email_Received](evidence/FT02_01_Verification_Email_Received.jpeg)
+- [FT03_01_Valid_login_Form](evidence/FT03_01_Valid_login_Form.png)
+- [FT03_02_Valid_Login_Success](evidence/FT03_02_Valid_Login_Success.png)
+- [FT04_01_Invalid_Login_Form](evidence/FT04_01_Invalid_Login_Form.png)
+- [FT04_02_Invalid_Login_Result](evidence/FT04_02_Invalid_Login_Result.png)
+- [FT05_01_Invalid_Email_Form](evidence/FT05_01_Invalid_Email_Form.png)
+- [FT05_02_Invalid_Email_Result](evidence/FT05_02_Invalid_Email_Result.png)
+- [FT07_01_Home_Page](evidence/FT07_01_Home_Page.png)
+- [FT07_02_Restaurant_Listings](evidence/FT07_02_Restaurant_Listings.png)
+- [FT08_01_Valid_Restaurant_Search](evidence/FT08_01_Valid_Restaurant_Search.png)
+- [FT08_02_No_Search_Results](evidence/FT08_02_No_Search_Results.png)
+- [FT08_03_Cuisine_Filter](evidence/FT08_03_Cuisine_Filter.png)
+- [FT09_01_Restaurant_Details](evidence/FT09_01_Restaurant_Details.png)
+- [FT09_02_Restaurant_Menu](evidence/FT09_02_Restaurant_Menu.png)
+- [FT10_01_Reservation_Form](evidence/FT10_01_Reservation_Form.png)
+- [FT10_02_Reservation_Success](evidence/FT10_02_Reservation_Success.png)
+- [FT11_01_Empty_Booking_History](evidence/FT11_01_Empty_Booking_History.png)
+- [FT11_02_Upcoming_Bookings](evidence/FT11_02_Upcoming_Bookings.png)
+- [FT11_03_Past_Bookings](evidence/FT11_03_Past_Bookings.png)
+- [FT12_01_Upcoming_Reservation](evidence/FT12_01_Upcoming_Reservation.png)
+- [FT12_02_Cancellation_Confirmation](evidence/FT12_02_Cancellation_Confirmation.png)
+- [FT12_03_Cancellation_Result](evidence/FT12_03_Cancellation_Result.png)
+- [FT13_02_Profile_Update_Result](evidence/FT13_02_Profile_Update_Result.png)
+- [FT13_03_Profile_Update_Persistence](evidence/FT13_03_Profile_Update_Persistence.png)
+- [FT14_01_Logout_Confirmation](evidence/FT14_01_Logout_Confirmation.png)
+- [FT14_02_Logout_Success](evidence/FT14_02_Logout_Success.png)
+- [FT15_02_Escape_Key_Result](evidence/FT15_02_Escape_Key_Result.png)
+- [FT15_05_Application_Restart](evidence/FT15_05_Application_Restart.png)
