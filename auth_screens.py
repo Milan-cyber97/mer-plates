@@ -7,7 +7,7 @@ from kivy.uix.floatlayout import FloatLayout
 from kivy.graphics import Line
 from kivy.uix.widget import Widget
 from kivy.uix.scrollview import ScrollView
-from threading import Thread
+from session_guard import session_guard, start_request
 
 from kivy.app import App
 from kivy.clock import Clock
@@ -534,6 +534,13 @@ class AuthScreen(Screen):
         self.add_widget(root)
 
     def login(self, instance):
+        if session_guard.busy:
+            message(
+                "Please wait",
+                "An operation is still running."
+            )
+            return
+
         email = self.email.text.strip()
         password = self.password.text
 
@@ -556,7 +563,7 @@ class AuthScreen(Screen):
                     lambda dt: message("Login failed", text)
                 )
 
-        Thread(target=work, daemon=True).start()
+        start_request(work, Clock)
 
     def success(self):
         def work():
@@ -571,9 +578,11 @@ class AuthScreen(Screen):
                     lambda dt: self.finish_login([])
                 )
 
-        Thread(target=work, daemon=True).start()
+        start_request(work, Clock)
 
     def finish_login(self, restaurants):
+        self.email.text = ""
+        self.password.text = ""
         from app import RESTAURANTS
 
         by_name = {
@@ -590,6 +599,13 @@ class AuthScreen(Screen):
         App.get_running_app().manager.current = "discover"
 
     def register(self, instance):
+        if session_guard.busy:
+            message(
+                "Please wait",
+                "An operation is still running."
+            )
+            return
+
         App.get_running_app().manager.current = "register"
 
 
@@ -632,6 +648,13 @@ class RegisterScreen(Screen):
         self.add_widget(root)
 
     def register(self, instance):
+        if session_guard.busy:
+            message(
+                "Please wait",
+                "An operation is still running."
+            )
+            return
+
         name = self.full_name_input.text.strip()
         email = self.email.text.strip()
         password = self.password.text
@@ -658,9 +681,12 @@ class RegisterScreen(Screen):
                     lambda dt: message("Registration failed", text)
                 )
 
-        Thread(target=work, daemon=True).start()
+        start_request(work, Clock)
 
     def success(self):
+        self.full_name_input.text = ""
+        self.email.text = ""
+        self.password.text = ""
         message(
             "Registration successful",
             "Check your email for a confirmation link, then log in.",
