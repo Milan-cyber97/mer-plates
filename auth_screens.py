@@ -1,4 +1,5 @@
 from pathlib import Path
+import re
 from kivy.core.window import Window
 from kivy.graphics import Rectangle, Line
 from kivy.uix.image import Image
@@ -539,7 +540,12 @@ class AuthScreen(Screen):
         if not email or not password:
             message("Missing information", "Enter your email and password.")
             return
-
+        if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
+            message(
+                "Invalid email address",
+                "Please enter a valid email address, such as name@example.com."
+            )
+            return
         def work():
             try:
                 cloud.login(email, password)
@@ -636,7 +642,12 @@ class RegisterScreen(Screen):
                 "Enter your name, email and a password of at least 6 characters.",
             )
             return
-
+        if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
+            message(
+                "Invalid email address",
+                "Please enter a valid email address, such as name@example.com."
+            )
+            return
         def work():
             try:
                 cloud.register(email, password, name)
