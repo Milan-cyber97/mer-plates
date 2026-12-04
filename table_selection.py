@@ -1,5 +1,5 @@
 
-from threading import Thread
+from session_guard import session_guard, start_request
 
 from kivy.clock import Clock
 from kivy.metrics import dp
@@ -28,6 +28,7 @@ class TableSelectionScreen(Screen):
         self.restaurant = None
         self.selected_table = None
         self.tables = []
+        self._load_request = 0
 
         root = BoxLayout(
             orientation="vertical",
@@ -96,9 +97,24 @@ class TableSelectionScreen(Screen):
         root.add_widget(actions)
         self.add_widget(root)
 
+    def reset_session_state(self):
+        self._load_request += 1
+        self.restaurant = None
+        self.selected_table = None
+        self.tables = []
+        self.guests = None
+        self.booking_date = None
+        self.booking_time = None
+        self.grid.clear_widgets()
+        self.choose_button.disabled = True
+        self.heading.text = "CHOOSE YOUR TABLE"
+        self.status.text = "Select your preferred seating."
+
     def show_restaurant(
         self, restaurant, guests, booking_date, booking_time
     ):
+        self._load_request += 1
+        request_id = self._load_request
         self.restaurant = restaurant
         self.guests = guests
         self.booking_date = booking_date
@@ -118,15 +134,17 @@ class TableSelectionScreen(Screen):
                     guests,
                 )
                 Clock.schedule_once(
-                    lambda dt: self.display_tables(tables), 0
+                    lambda dt: self.display_tables(tables)
+                    if request_id == self._load_request else None, 0
                 )
             except Exception as exc:
                 message = str(exc)
                 Clock.schedule_once(
-                    lambda dt: self.show_error(message), 0
+                    lambda dt: self.show_error(message)
+                    if request_id == self._load_request else None, 0
                 )
 
-        Thread(target=worker, daemon=True).start()
+        start_request(worker, Clock)
 
     def show_error(self, message):
         self.status.text = "Unable to load tables: " + message

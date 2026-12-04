@@ -1,7 +1,7 @@
 
 from pathlib import Path
 from datetime import date, datetime
-from threading import Thread
+from session_guard import session_guard, start_request
 
 from kivy.app import App
 from kivy.clock import Clock
@@ -204,6 +204,17 @@ class BookingScreen(Screen):
         self.booking_in_progress = False
 
         build_booking_ui(self, RESTAURANTS, TIMES)
+
+    def reset_session_state(self):
+        self.name_input.text = ""
+        self.phone_input.text = ""
+        self.date_input.text = date.today().isoformat()
+        self.time_spinner.text = "19:00"
+        self.guests_spinner.text = "2"
+        self.select_restaurant(RESTAURANTS[0])
+        self.selected_table = None
+        self.selected_table_details = None
+        self.table_label.text = "NO TABLE SELECTED"
 
     def select_restaurant(self, restaurant):
         update_booking_restaurant(self, restaurant)
@@ -472,10 +483,7 @@ class BookingScreen(Screen):
 
             Clock.schedule_once(succeeded, 0)
 
-        Thread(
-            target=worker,
-            daemon=True,
-        ).start()
+        start_request(worker, Clock)
 
     def go_back(self, instance):
         if self.booking_in_progress:
@@ -502,6 +510,11 @@ class ReservationsScreenV2(Screen):
     def on_pre_enter(self, *args):
         super().on_pre_enter(*args)
         self.load_reservations()
+
+    def reset_session_state(self):
+        self._load_request += 1
+        self._cancellations_in_progress.clear()
+        self.clear_widgets()
 
     def load_reservations(self):
         self._load_request += 1
@@ -549,7 +562,7 @@ class ReservationsScreenV2(Screen):
 
             Clock.schedule_once(succeeded, 0)
 
-        Thread(target=worker, daemon=True).start()
+        start_request(worker, Clock)
 
     def cancel(self, reservation_id):
         if reservation_id is None:
@@ -579,7 +592,7 @@ class ReservationsScreenV2(Screen):
 
             Clock.schedule_once(succeeded, 0)
 
-        Thread(target=worker, daemon=True).start()
+        start_request(worker, Clock)
 
 
 # ==========================================
@@ -587,6 +600,23 @@ class ReservationsScreenV2(Screen):
 # ==========================================
 
 class MerPlatesApp(App):
+
+    def clear_session_state(self):
+        for name in ("booking", "table_selection", "reservations"):
+            self.manager.get_screen(name).reset_session_state()
+
+        profile = self.manager.get_screen("profile")
+        profile.name_label.text = "MER PLATES MEMBER"
+        profile.email_label.text = "No email available"
+
+        login = self.manager.get_screen("login")
+        login.email.text = ""
+        login.password.text = ""
+
+        register = self.manager.get_screen("register")
+        register.full_name_input.text = ""
+        register.email.text = ""
+        register.password.text = ""
 
     def on_start(self):
         Window.bind(
@@ -601,6 +631,13 @@ class MerPlatesApp(App):
 
         manager = self.manager
         current = manager.current
+
+        if current in ("login", "register") and session_guard.busy:
+            show_message(
+                "Please wait",
+                "Authentication is still in progress."
+            )
+            return True
 
         if current == "booking":
             booking = manager.get_screen("booking")

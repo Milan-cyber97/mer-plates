@@ -1,5 +1,5 @@
 
-from threading import Thread
+from session_guard import session_guard, start_request
 
 from kivy.app import App
 from kivy.clock import Clock
@@ -227,10 +227,7 @@ class ProfileScreen(Screen):
                     lambda dt: on_success(), 0
                 )
 
-        Thread(
-            target=worker,
-            daemon=True
-        ).start()
+        start_request(worker, Clock)
 
     def _form_popup(self, heading, panel, height):
         """
@@ -493,11 +490,19 @@ class ProfileScreen(Screen):
 
         def confirm(instance):
             popup.dismiss()
-            cloud.logout()
 
-            App.get_running_app().manager.current = (
-                "login"
-            )
+            if session_guard.busy:
+                self._show_info(
+                    "PLEASE WAIT",
+                    "An operation is still running. "
+                    "Please try logging out again shortly."
+                )
+                return
+
+            app = App.get_running_app()
+            cloud.logout()
+            app.clear_session_state()
+            app.manager.current = "login"
 
         panel.add_widget(
             button(
