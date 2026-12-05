@@ -4,7 +4,8 @@
 **University:** Ravensbourne University London
 **Author:** Ruspa Bhattarai
 **Role:** Requirements Analysis and UML Design
-**Version:** 0.1
+**Version:** 0.2
+**Updated:** 5 December 2026
 
 ## 1. Introduction
 
@@ -169,31 +170,50 @@ and should not be presented as completed functionality.
 ## 9. Project Limitations
 
 - The application is a university project prototype.
-- Cloud-dependent features require a configured
-  Supabase backend.
-- Full end-to-end testing is not yet documented.
-- Security, usability and accessibility require
-  further evaluation.
-- Production-level reliability and scalability
-  have not been established.
+- Cloud-dependent features require a configured Supabase backend and internet connection.
+- Core customer workflows have passed recorded desktop and Android regression testing.
+- Production-level reliability and scalability have not been established.
+- The final APK is a debug build intended for academic assessment and demonstration.
 
-### Current Authentication and Security Limitations
+### Authentication and Security Status
 
-- Email verification redirects to localhost after
-  successful confirmation.
-- Login with newly registered test accounts remains
-  unresolved.
-- Invalid email formats receive generic error messages.
-- Cross-account access and row-level security
-  enforcement require further testing.
-- Logout clears locally held session information,
-  but server-side session invalidation is not verified.
-- Phone number validation checks format rather
-  than ownership.
+Subsequent regression testing on 4 December 2026 recorded successful email confirmation, newly registered account login and invalid email rejection.
 
-These limitations are acknowledged to avoid
-overstating the application's authentication
-and security capabilities.
+Database security hardening and local session-state improvements were implemented. Cross-account privacy checks passed within the documented testing scope.
+
+Remaining limitations include:
+
+- Server-side session invalidation has not been verified.
+- Comprehensive direct API, RPC and database mutation isolation testing remains outstanding.
+- Phone number validation checks format rather than ownership.
+- Simultaneous conflicting reservation requests require further verification.
+- Android security test SEC-02 remained inconclusive, although related automated and desktop checks passed.
+
+### Non-Functional Verification Limitations
+
+- The 90% unassisted reservation completion target has not been measured.
+- The performance target of 95% of standard requests completing within three seconds has not been measured.
+- Android testing was conducted on one physical device configuration rather than the two specified configurations.
+- Formal measurement of the 4.5:1 text contrast target remains outstanding.
+- Keyboard accessibility, responsive layouts and interface consistency require further improvement.
+- Complete peer review coverage for major changes has not been established.
+
+### Final Testing Evidence
+
+The final security and regression report records:
+
+- Automated unit tests: 27 of 27 passed.
+- Desktop regression: 23 of 23 passed.
+- Android regression: 31 of 32 passed, with one inconclusive check.
+
+These results support academic demonstration within the documented testing scope but do not establish complete verification of every requirement.
+
+Supporting documentation:
+
+- [Requirements Traceability Matrix](requirements-traceability-matrix.md)
+- [Final Android Regression](../../evidence/testing/FINAL_ANDROID_REGRESSION.md)
+- [Final Security Regression](../../evidence/testing/FINAL_SECURITY_REGRESSION.md)
+- [Usability and Accessibility Evaluation](../usability-evaluation/Usability_Accessibility_Report.md)
 
 ## 10. Requirements Traceability
 

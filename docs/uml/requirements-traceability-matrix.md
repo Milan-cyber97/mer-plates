@@ -4,7 +4,9 @@
 **University:** Ravensbourne University London  
 **Author:** Ruspa Bhattarai  
 **Role:** Requirements Analysis and UML Design  
-**Version:** 1.0
+**Version:** 1.1
+**Updated:** 5 December 2026
+**Status:** Final academic submission review
 
 ## 1. Purpose
 
@@ -28,38 +30,39 @@ PTC identifiers refer to proposed verification scenarios in Section 6. TC identi
 
 | ID | Requirement | Design | Implementation Reference | Proposed Test ID | Executed Test Evidence | Verification Status |
 |---|---|---|---|---|---|---|
-| FR-01 | Registration | D-01, D-03, D-05 | auth_screens.py — RegisterScreen.register(); cloud.py — register() | PTC-01 | TC03; automated authentication tests | Pass with known issue; email verification redirect remains unresolved |
-| FR-02 | Authentication | D-01, D-03 | auth_screens.py — AuthScreen.login(); cloud.py — login() | PTC-02 | TC04, TC08, TC09, TC10; automated authentication tests | Existing account login passed; invalid email feedback and newly registered account login require further verification |
-| FR-03 | Restaurant Browsing | D-01, D-05 | cloud.py — get_restaurants() | PTC-03 | No dedicated executed test recorded | Dedicated runtime verification required |
-| FR-04 | Restaurant Details and Menus | D-01, D-05 | cloud.py — get_menu_items() | PTC-04 | Automated restaurant ID validation | Partial verification; menu display requires dedicated runtime testing |
-| FR-05 | Table Selection | D-01, D-02, D-03, D-04, D-05 | app.py — open_table_selection(); table_selection.py — select_table(); cloud.py — get_available_tables() | PTC-05 | TC20, TC21; automated availability request tests | Recorded manual checks passed |
-| FR-06 | Reservation Creation | D-01, D-02, D-03, D-04, D-05 | app.py — BookingScreen.confirm(); cloud.py — book_restaurant_table(); Supabase booking RPC | PTC-06 | TC01, TC12, TC16; automated reservation phone payload tests | Recorded manual checks passed |
-| FR-07 | View Reservations | D-01, D-03, D-05 | app.py — load_reservations(); cloud.py — get_reservations() | PTC-07 | TC01 | Supported by successful reservation workflow testing |
-| FR-08 | Cancel Reservation | D-01, D-03, D-05 | app.py — cancel(); cloud.py — cancel_reservation() | PTC-08 | TC02, TC22; automated cancellation request tests | Recorded manual checks passed |
-| FR-09 | Profile Management | D-01, D-03, D-05 | profile_screen.py — show_personal(); cloud.py — update_full_name() | PTC-09 | TC05; automated profile validation and upsert tests | Repeated profile updates passed |
-| FR-10 | Password Management | D-01, D-03 | profile_screen.py — show_settings(); cloud.py — change_password() | PTC-10 | TC06; automated password validation tests | Recorded manual check passed |
-| FR-11 | Logout | D-01, D-03 | profile_screen.py — logout(); cloud.py — logout() | PTC-11 | TC07; automated session management tests | Local logout passed; server-side session invalidation remains unverified |
-| FR-12 | Phone Number Validation | D-02, D-03, D-04, D-05 | app.py — validate_booking_details(); cloud.py — book_restaurant_table(); Supabase booking RPC | PTC-21 | TC13–TC17; automated phone payload tests | Manual checks passed; phone ownership not verified |
-| FR-13 | Future Booking Date and Time | D-02, D-03, D-04 | app.py — validate_booking_details(); Supabase booking RPC | PTC-22 | TC18, TC19 | Recorded manual checks passed |
-| FR-14 | Table Capacity Validation | D-02, D-03, D-04, D-05 | app.py — BookingScreen.confirm(); table_selection.py — display_tables(); Supabase booking RPC | PTC-23 | TC20 | Recorded manual check passed |
-| FR-15 | Conflicting Reservation Prevention | D-02, D-04, D-05 | cloud.py — get_available_tables(), book_restaurant_table(); Supabase reservation constraints | PTC-24 | TC21 | Manual check passed; simultaneous requests remain unverified |
-| FR-16 | Table Availability After Cancellation | D-03, D-05 | app.py — ReservationsScreenV2.cancel(); cloud.py — cancel_reservation(), get_available_tables() | PTC-25 | TC22 | Recorded manual check passed |
+| FR-01 | Registration | D-01, D-03, D-05 | auth_screens.py — RegisterScreen.register(); cloud.py — register() | PTC-01 | TC03; AR05–AR08; automated authentication tests | Passed subsequent registration and email confirmation checks |
+| FR-02 | Authentication | D-01, D-03 | auth_screens.py — AuthScreen.login(); cloud.py — login() | PTC-02 | TC04, TC08–TC10; AR02–AR04, AR08; FT03–FT05 | Passed recorded login and email validation checks |
+| FR-03 | Restaurant Browsing | D-01, D-05 | cloud.py — get_restaurants() | PTC-03 | FT07, FT08; AR09 | Passed recorded restaurant browsing checks |
+| FR-04 | Restaurant Details and Menus | D-01, D-05 | cloud.py — get_menu_items() | PTC-04 | FT09; AR10; automated restaurant ID validation | Restaurant details and menu display supported by recorded tests |
+| FR-05 | Table Selection | D-01, D-02, D-03, D-04, D-05 | app.py — open_table_selection(); table_selection.py — select_table(); cloud.py — get_available_tables() | PTC-05 | TC20, TC21; AR13, AR14; automated availability tests | Passed recorded table selection checks |
+| FR-06 | Reservation Creation | D-01, D-02, D-03, D-04, D-05 | app.py — BookingScreen.confirm(); cloud.py — book_restaurant_table(); Supabase booking RPC | PTC-06 | TC01, TC12, TC16; AR11; SEC-11; automated payload tests | Passed recorded reservation creation checks |
+| FR-07 | View Reservations | D-01, D-03, D-05 | app.py — load_reservations(); cloud.py — get_reservations() | PTC-07 | TC01; FT11; AR15; SEC-09 | Reservation viewing verified; earlier restaurant name display issue not confirmed resolved |
+| FR-08 | Cancel Reservation | D-01, D-03, D-05 | app.py — cancel(); cloud.py — cancel_reservation() | PTC-08 | TC02, TC22; AR16, AR17; automated cancellation tests | Passed recorded cancellation checks |
+| FR-09 | Profile Management | D-01, D-03, D-05 | profile_screen.py — show_personal(); cloud.py — update_full_name() | PTC-09 | TC05; AR08, AR18; automated profile tests | Passed recorded profile update checks |
+| FR-10 | Password Management | D-01, D-03 | profile_screen.py — show_settings(); cloud.py — change_password() | PTC-10 | TC06; automated password validation tests | Passed earlier manual check; final-build retest not separately documented |
+| FR-11 | Logout | D-01, D-03 | profile_screen.py — logout(); cloud.py — logout() | PTC-11 | TC07; AR19; SEC-03–SEC-10, SEC-12 | Local logout and session clearing verified; server-side invalidation unverified |
+| FR-12 | Phone Number Validation | D-02, D-03, D-04, D-05 | app.py — validate_booking_details(); cloud.py — book_restaurant_table(); Supabase booking RPC | PTC-21 | TC13–TC17; automated phone payload tests | Recorded validation checks passed; complete boundary and format coverage not established |
+| FR-13 | Future Booking Date and Time | D-02, D-03, D-04 | app.py — validate_booking_details(); Supabase booking RPC | PTC-22 | TC18, TC19; AR12 | Passed recorded past date and time rejection checks |
+| FR-14 | Table Capacity Validation | D-02, D-03, D-04, D-05 | app.py — BookingScreen.confirm(); table_selection.py — display_tables(); Supabase booking RPC | PTC-23 | TC20; AR13 | Passed recorded table capacity checks |
+| FR-15 | Conflicting Reservation Prevention | D-02, D-04, D-05 | cloud.py — get_available_tables(), book_restaurant_table(); Supabase reservation constraints | PTC-24 | TC21; AR14; database constraint evidence | Sequential conflict prevention passed; simultaneous requests unverified |
+| FR-16 | Table Availability After Cancellation | D-03, D-05 | app.py — ReservationsScreenV2.cancel(); cloud.py — cancel_reservation(), get_available_tables() | PTC-25 | TC22; AR17 | Passed recorded cancellation and table release checks |
 
 ## 4. Non-Functional Requirements Traceability
 
 | ID | Category | Design Evidence | Implementation Evidence | Proposed Test ID | Executed Test Evidence | Verification Status |
 |---|---|---|---|---|---|---|
-| NFR-01 | Usability | D-01, D-02 | Kivy navigation, booking controls and user feedback | PTC-12 | No structured usability evaluation recorded | Specified usability target requires evaluation |
-| NFR-02 | Security | D-03, D-04 | Supabase authentication, access tokens and authenticated requests | PTC-13 | TC11; automated authentication, password validation and unauthenticated request rejection tests | Partially verified; comprehensive security testing remains outstanding |
-| NFR-03 | Privacy | D-03, D-05 | Authenticated cloud requests and user-linked database records | PTC-14 | No dedicated cross-account test recorded | Cross-account access and RLS enforcement require verification |
-| NFR-04 | Performance | D-04 | Background threads for network operations | PTC-15 | No application response-time measurements recorded | Specified performance target requires measurement |
-| NFR-05 | Reliability | D-02, D-04, D-05 | Booking validation, reservation RPC and conflict exception handling | PTC-16 | TC17; automated profile upsert, JSON response and HTTP/network error tests | Partially verified; concurrent requests and extended reliability require testing |
-| NFR-06 | Error Handling | D-02, D-03, D-04 | CloudError, validation messages and exception handling | PTC-17 | TC08, TC09, TC10, TC12; automated JSON and HTTP/network error tests | Partially verified; invalid email feedback remains a known limitation |
-| NFR-07 | Maintainability | D-01–D-05 | Modular Python files, documentation and GitHub repository | PTC-18 | No formal maintainability assessment recorded | Formal assessment required |
-| NFR-08 | Compatibility | Not directly represented | Kivy application and buildozer.spec | PTC-19 | Manual testing on Redmi 12 Android | Partially verified; additional Android device testing required |
-| NFR-09 | Accessibility | D-02 (interaction flow only) | Text labels, visual feedback and navigation controls | PTC-20 | No formal accessibility evaluation recorded | Specified accessibility criteria require evaluation |
+| NFR-01 | Usability | D-01, D-02 | Kivy navigation, booking controls and user feedback | PTC-12 | UA01–UA08; AR11, AR20 | Partially verified; 90% unassisted participant target not measured |
+| NFR-02 | Security | D-03, D-04 | Supabase authentication, access tokens and authenticated requests | PTC-13 | TC11; automated authentication tests; final security regression | Partially verified; authentication and security hardening evidenced |
+| NFR-03 | Privacy | D-03, D-05 | Authenticated cloud requests and user-linked database records | PTC-14 | Security evaluation; SEC-05–SEC-12; security hardening migration | Partially verified; tested account isolation passed, full mutation and RPC isolation unverified |
+| NFR-04 | Performance | D-04 | Background threads for network operations | PTC-15 | No formal response-time measurements | Unverified; 95% within three seconds target not measured |
+| NFR-05 | Reliability | D-02, D-04, D-05 | Booking validation, reservation RPC and conflict exception handling | PTC-16 | TC17; AR11, AR14, AR16, AR17; automated request tests | Partially verified; extended integration and concurrency testing outstanding |
+| NFR-06 | Error Handling | D-02, D-03, D-04 | CloudError, validation messages and exception handling | PTC-17 | TC08–TC10, TC12; FT04, FT05; AR03, AR04, AR12; UA04; automated error tests | Partially verified; recorded validation checks passed, full error coverage not established |
+| NFR-07 | Maintainability | D-01–D-05 | Modular Python files, documentation and GitHub repository | PTC-18 | Git repository; modular source files; documentation; PR #52 | Partially verified; complete peer review coverage not established |
+| NFR-08 | Compatibility | Not directly represented | Kivy application and buildozer.spec | PTC-19 | Android packaging and final regression on Redmi 12, Android 15 | Partially verified; second Android configuration not tested |
+| NFR-09 | Accessibility | D-02 (interaction flow only) | Text labels, visual feedback and navigation controls | PTC-20 | UA01–UA08 | Partially verified; contrast ratio and formal accessibility compliance unverified |
 
-The executed test evidence is based on TEST_REPORT.md and UNIT_TEST_REPORT.md. Recorded manual passes and successful mocked unit tests provide evidence of specific behaviours but do not establish complete verification of every requirement.
+Executed evidence includes the initial manual and automated tests, functional and usability evaluations, Android packaging regression and final security regression. Recorded manual passes and successful mocked unit tests provide evidence of specific behaviours but do not establish complete verification of every requirement.
+
 
 ## 5. User Story Traceability
 
@@ -125,26 +128,27 @@ The matrix provides complete mapping coverage for all 25 requirements specified 
 
 ## 8. Verification Limitations
 
-- Dedicated runtime testing of restaurant browsing, restaurant details and menu presentation remains outstanding.
-- Supabase Row Level Security enforcement requires independent cross-account testing.
-- The specified performance target requires response-time measurements.
-- Compatibility testing across additional Android devices remains outstanding.
-- Accessibility and usability require structured evaluation against the specified non-functional requirements.
-- Local logout has passed manual testing, but server-side session invalidation remains unverified.
+- The 90% unassisted usability completion target has not been measured.
+- The performance target of 95% of standard requests completing within three seconds remains unverified.
+- Android testing was conducted on one physical device configuration.
+- Formal text contrast measurements and accessibility compliance remain unverified.
+- Cross-account privacy checks passed within the tested scope; comprehensive API, RPC and database mutation isolation testing remains outstanding.
+- Server-side session invalidation remains unverified.
+- Simultaneous reservation requests and extended integration reliability require further testing.
+- Complete phone number format and boundary coverage has not been established. Phone ownership is outside the format-validation requirement.
 - Database relationships identified as logical references rather than confirmed foreign keys require further verification.
-- Recorded manual and automated testing provides evidence of specific application behaviours but does not establish complete verification of all 25 requirements.
-
-Further testing limitations and outstanding verification activities are documented in the recorded testing evidence sections below.
+- Complete peer review coverage has not been established.
+- The APK is an academic demonstration debug build, not a production release.
 
 ## 9. Conclusion
 
-The Requirements Traceability Matrix establishes a structured relationship between the 25 MER PLATES requirements, design artefacts, implementation references, proposed verification scenarios and executed testing evidence.
-
 All 16 functional requirements and 9 non-functional requirements are mapped, achieving 100% requirements traceability coverage.
 
-The recorded 22 manual checks and 15 automated unit tests provide evidence of application functionality and backend request handling. However, complete verification of all requirements has not yet been established.
+The recorded manual, automated, functional, security and Android regression results provide evidence of the application's core customer workflows and security improvements.
 
-The matrix supports systematic verification, identifies outstanding testing activities and provides a foundation for future maintenance throughout the software development lifecycle.
+The final regression report records 27 of 27 automated tests, 23 of 23 desktop checks and 31 of 32 Android checks passing, with one inconclusive Android security check.
+
+The application is suitable for academic demonstration within the documented testing scope. Complete verification of every requirement and production readiness have not been established.
 
 ## 10. References
 
@@ -236,25 +240,65 @@ Source: [Automated Unit Testing Report](../../evidence/testing/UNIT_TEST_REPORT.
 
 The mappings are based on documented test coverage categories rather than individual test method names.
 
-## 14. Outstanding Verification
+## 14. Final Regression and Outstanding Verification
 
-| Requirement | Outstanding Verification |
+### Final Testing Summary
+
+| Testing Stage | Total | Passed | Other Results |
+|---|---:|---:|---|
+| Initial manual testing, 26 November | 22 | 20 full passes | 1 pass with issue; 1 partial pass |
+| Initial automated testing, 27 November | 15 | 15 | None |
+| Android packaging regression, 4 December | 20 | 20 | None |
+| Final automated testing, 4 December | 27 | 27 | None |
+| Final desktop regression, 4 December | 23 | 23 | None |
+| Final Android regression, 4 December | 32 | 31 | 1 inconclusive |
+
+The final Android regression achieved a reported pass rate of 96.88%. SEC-02 was inconclusive because the background request completed too quickly for the behaviour to be observed. Related automated and desktop checks passed.
+
+These testing stages include repeated checks across different builds and must not be combined into a single pass rate.
+
+### Security and Privacy Improvements
+
+The final security regression report records:
+
+- Row Level Security enabled across nine application tables.
+- All 54 targeted unnecessary privilege combinations disabled.
+- Improved account switching and local session clearing.
+- Previous customer booking, reservation and profile information cleared.
+- Protection against outdated background request callbacks.
+- Successful cross-account privacy regression within the tested scope.
+
+The database security changes are documented in the security hardening migration.
+
+### Outstanding Verification
+
+| Requirement | Remaining Verification |
 |---|---|
-| FR-01 | Resolve and verify the email confirmation redirect to localhost |
-| FR-02 | Verify login with newly registered accounts |
-| FR-03 | Conduct dedicated restaurant browsing tests |
-| FR-04 | Conduct restaurant details and menu display tests |
-| FR-11 | Verify server-side session invalidation |
-| FR-12 | Phone number ownership remains unverified and is outside the current format-validation checks |
-| FR-15 | Verify simultaneous reservation requests |
-| NFR-01 | Conduct structured usability evaluation |
-| NFR-02 | Complete comprehensive security testing |
-| NFR-03 | Verify cross-account access restrictions and RLS enforcement |
-| NFR-04 | Measure application response times against the specified performance target |
-| NFR-05 | Conduct extended reliability and integration testing |
-| NFR-06 | Improve and verify feedback for invalid email formats |
-| NFR-07 | Conduct formal maintainability assessment |
-| NFR-08 | Test compatibility across additional Android devices |
-| NFR-09 | Conduct formal accessibility evaluation |
+| FR-07 | Confirm resolution of the earlier restaurant name display issue |
+| FR-10 | Dedicated password change retest on the final build |
+| FR-11 | Server-side session invalidation, beyond the specified local logout requirement |
+| FR-12 | Complete phone number boundary and permitted-format testing |
+| FR-15 | Simultaneous conflicting reservation requests |
+| NFR-01 | Measure the 90% unassisted usability completion target |
+| NFR-02 | Extended security and API/RPC testing |
+| NFR-03 | Comprehensive cross-account access and mutation isolation |
+| NFR-04 | Measure the 95% within three seconds performance target |
+| NFR-05 | Extended integration and concurrent reservation reliability |
+| NFR-06 | Complete error handling coverage |
+| NFR-07 | Verify major-change documentation and peer review coverage |
+| NFR-08 | Test a second Android device configuration |
+| NFR-09 | Measure 4.5:1 text contrast and evaluate accessibility limitations |
 
-The outstanding activities identify limitations of the available evidence and areas requiring further verification. They do not alter the requirements traceability coverage reported in Section 7.
+### Supporting Evidence
+
+- [Software Requirements Specification](requirements.md)
+- [Initial Manual Testing Report](../../evidence/testing/TEST_REPORT.md)
+- [Initial Automated Unit Testing Report](../../evidence/testing/UNIT_TEST_REPORT.md)
+- [Android Packaging Regression](../../evidence/testing/FINAL_ANDROID_REGRESSION.md)
+- [Final Security and Regression Report](../../evidence/testing/FINAL_SECURITY_REGRESSION.md)
+- [Functional Testing Report](../functional-testing/Functional_Testing_Report.md)
+- [Security Evaluation Report](../security-evaluation/Security_Evaluation_Report.md)
+- [Usability and Accessibility Evaluation](../usability-evaluation/Usability_Accessibility_Report.md)
+- [Database Security Hardening Migration](../../supabase/migrations/20261204_security_hardening.sql)
+
+The earlier reports are retained as historical evidence. Later regression results supplement the original observations without changing the historical test outcomes.
